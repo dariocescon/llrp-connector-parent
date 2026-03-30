@@ -1,0 +1,36 @@
+<project xmlns="https://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="https://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>zescon</groupId>
+		<artifactId>llrp-connector-parent</artifactId>
+		<version>1.0.0-SNAPSHOT</version>
+	</parent>
+
+	<artifactId>llrp-connector-app</artifactId>
+	<name>LLRP Connector - Application</name>
+	<description>Main application assembling core + vendor modules</description>
+
+	<dependencies>
+		<dependency>
+			<groupId>zescon</groupId>
+			<artifactId>llrp-connector-core</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>zescon</groupId>
+			<artifactId>llrp-module-zebra</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>zescon</groupId>
+			<artifactId>llrp-module-kathrein</artifactId>
+		</dependency>
+
+		<!-- Logging implementation -->
+		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-simple</artifactId>
+		</dependency>
+	</dependencies>
+</project>
