@@ -5,14 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.TimeoutException;
 import java.util.logging.Logger;
-
-import net.enilink.llrp4j.LlrpContext;
-import net.enilink.llrp4j.Module;
-import net.enilink.llrp4j.net.LlrpClient;
-import net.enilink.llrp4j.net.LlrpEndpoint;
-import net.enilink.llrp4j.types.LlrpMessage;
 
 import org.llrp.enumerations.AISpecStopTriggerType;
 import org.llrp.enumerations.AirProtocols;
@@ -46,6 +39,7 @@ import org.llrp.messages.START_ROSPEC;
 import org.llrp.messages.START_ROSPEC_RESPONSE;
 import org.llrp.messages.STOP_ROSPEC;
 import org.llrp.messages.STOP_ROSPEC_RESPONSE;
+import org.llrp.modules.LlrpModule;
 import org.llrp.parameters.AISpec;
 import org.llrp.parameters.AISpecStopTrigger;
 import org.llrp.parameters.AntennaConfiguration;
@@ -77,8 +71,12 @@ import org.llrp.parameters.ROSpecStopTrigger;
 import org.llrp.parameters.ReaderEventNotificationSpec;
 import org.llrp.parameters.TagReportContentSelector;
 import org.llrp.parameters.TagReportData;
-import org.llrp.modules.LlrpModule;
 
+import net.enilink.llrp4j.LlrpContext;
+import net.enilink.llrp4j.Module;
+import net.enilink.llrp4j.net.LlrpClient;
+import net.enilink.llrp4j.net.LlrpEndpoint;
+import net.enilink.llrp4j.types.LlrpMessage;
 import zescon.ManufacturerDetector.Manufacturer;
 import zescon.exception.OctaneSdkException;
 import zescon.features.ReaderCapabilities;

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Zebra/Motorola LLRP Custom Extension Definitions
+
+  Vendor ID: 161 (Motorola Solutions / Zebra Technologies)
+
+  These definitions describe the custom LLRP parameters used by
+  Zebra FX-series fixed RFID readers (FX9600, FX7500, ATR7000).
+
+  Derived from:
+  - Zebra RFID Reader Software Interface Control Guide
+  - Reverse-engineering of hex blocks in OnID_LLRPProcessor_v3 ADDROSPEC.java
+
+  Hex block analysis from ADDROSPEC.java:
+    Custom element VendorIdentifier=161, ParameterSubtype=703
+    Data: 03ff000f000000a1000002c000{dwellTime_4hex}
+          03ff000e000000a1000002c6{abFlip_1hex}000
+
+    Breaking down the TLV encoding:
+    - 03ff = Custom parameter type header
+    - 000f = Length (15 bytes for dwell time sub-param)
+    - 000000a1 = Vendor ID (161 = Zebra)
+    - 000002c0 = Subtype 704 (dwell time control)
+    - 00{dwellTime} = 2 bytes dwell time value
+
+    - 03ff = Custom parameter type header
+    - 000e = Length (14 bytes for AB flip sub-param)
+    - 000000a1 = Vendor ID (161 = Zebra)
+    - 000002c6 = Subtype 710 (AB flip / inventory state config)
+    - {abFlip}000 = flags + padding
+-->
+<llrpdef xmlns="http://www.llrp.org/ltk/schema/core/encoding/binary/1.0"
+         xmlns:zebra="http://www.zebra.com/llrp/extensions">
+
+  <!--
+    MotoAntennaDwellTime
+    Subtype: 704 (0x2C0)
+    Controls per-antenna dwell time in milliseconds.
+    Embedded within the C1G2InventoryCommand Custom parameter (subtype 703).
+  -->
+  <customParameterDefinition name="MotoAntennaDwellTime"
+                              namespace="zebra"
+                              vendor="161"
+                              subtype="704"
+                              typeNum="1023">
+    <field name="DwellTimeMilliseconds" type="u16" />
+    <annotation>
+      <documentation>
+        Antenna dwell time in milliseconds. Specifies how long the reader
+        stays on each antenna port before switching.
+        Value 0xFFFF (65535) = maximum/indefinite dwell.
+      </documentation>
+    </annotation>
+  </customParameterDefinition>
+
+  <!--
+    MotoABFlipConfig
+    Subtype: 710 (0x2C6)
+    Controls A/B inventory target state alternation.
+  -->
+  <customParameterDefinition name="MotoABFlipConfig"
+                              namespace="zebra"
+                              vendor="161"
+                              subtype="710"
+                              typeNum="1024">
+    <field name="ABFlipEnabled" type="u1" />
+    <field name="SLAllEnabled" type="u1" />
+    <field name="Reserved" type="u6" />
+    <annotation>
+      <documentation>
+        Controls the A/B flip behavior for inventory target state.
+        ABFlipEnabled=1: alternates between State_A and State_B each round.
+        SLAllEnabled=1: enables Select-All flag (typically always set).
+      </documentation>
+    </annotation>
+  </customParameterDefinition>
+
+  <!--
+    MotoInventoryCommandConfig
+    Subtype: 703 (0x2BF)
+    Top-level Zebra custom parameter that wraps dwell time and AB flip
+    into the C1G2InventoryCommand. This is the parameter that appears
+    as <llrp:Custom> in the ROSpec XML.
+  -->
+  <customParameterDefinition name="MotoInventoryCommandConfig"
+                              namespace="zebra"
+                              vendor="161"
+                              subtype="703"
+                              typeNum="1025">
+    <parameter type="MotoAntennaDwellTime" repeat="0-1" />
+    <parameter type="MotoABFlipConfig" repeat="0-1" />
+    <annotation>
+      <documentation>
+        Zebra-specific inventory command configuration.
+        Embeds antenna dwell time and A/B flip settings as sub-parameters.
+        Attached to C1G2InventoryCommand in the ROSpec AISpec.
+      </documentation>
+    </annotation>
+  </customParameterDefinition>
+
+</llrpdef>

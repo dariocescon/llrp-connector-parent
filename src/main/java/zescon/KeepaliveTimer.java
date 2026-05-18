@@ -3,7 +3,7 @@ package main.java.zescon;
 import java.util.Timer;
 import java.util.TimerTask;
 
-import main.java.zescon.listener.KeepaliveTimeoutListener;
+import zescon.listener.KeepaliveTimeoutListener;
 
 public class KeepaliveTimer {
 	private long delayMsec;

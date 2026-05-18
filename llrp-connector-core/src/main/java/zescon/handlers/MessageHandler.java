@@ -4,7 +4,6 @@ import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
 import net.enilink.llrp4j.types.LlrpMessage;
-
 import zescon.LLRPDriver;
 
 public class MessageHandler extends Thread {

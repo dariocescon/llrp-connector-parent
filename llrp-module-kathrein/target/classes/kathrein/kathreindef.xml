@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Kathrein LLRP Custom Extension Definitions
+
+  Kathrein ARU/RRU RFID readers use primarily standard LLRP 1.0.1
+  with minimal vendor-specific extensions.
+
+  Key behavioral notes:
+  - Default RF Mode: 8
+  - DISABLE_ROSPEC: requires specific ROSpecID, not ALL_ROSPECS (0)
+  - Reader config query: must stop reading first
+  - Receive sensitivity: default index 1
+
+  This file is a placeholder for future Kathrein-specific custom parameters.
+  As custom extensions are identified from hardware testing, they should
+  be added here following the same format as zebradef.xml.
+
+  Vendor ID: TBD (verify against actual Kathrein reader capabilities)
+-->
+<llrpdef xmlns="http://www.llrp.org/ltk/schema/core/encoding/binary/1.0"
+         xmlns:kathrein="http://www.kathrein-solutions.com/llrp/extensions">
+
+  <!--
+    Placeholder for future Kathrein custom parameters.
+
+    Known behavioral differences (handled in code, not via custom params):
+    - RF Mode 8 default
+    - ROSpec ID-specific DISABLE required
+    - Stop reading before config query
+  -->
+
+</llrpdef>

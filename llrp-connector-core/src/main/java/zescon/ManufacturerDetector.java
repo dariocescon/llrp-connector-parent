@@ -1,8 +1,9 @@
 package zescon;
 
-import net.enilink.llrp4j.Module;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import net.enilink.llrp4j.Module;
 
 /**
  * Detects the RFID reader manufacturer from LLRP capabilities response

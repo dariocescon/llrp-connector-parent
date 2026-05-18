@@ -1,0 +1,30 @@
+<project xmlns="https://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="https://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>zescon</groupId>
+		<artifactId>llrp-connector-parent</artifactId>
+		<version>1.0.0-SNAPSHOT</version>
+	</parent>
+
+	<artifactId>llrp-module-zebra</artifactId>
+	<name>LLRP Module - Zebra</name>
+	<description>LLRP4J custom module for Zebra RFID readers (FX9600, FX7500, FXR90)</description>
+
+	<dependencies>
+		<dependency>
+			<groupId>net.enilink.llrp4j</groupId>
+			<artifactId>llrp4j-core</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>net.enilink.llrp4j</groupId>
+			<artifactId>llrp4j-llrp-module</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-api</artifactId>
+		</dependency>
+	</dependencies>
+</project>
